@@ -27,3 +27,18 @@ npm install
 npm run dev
 ```
 Buka `http://localhost:3000`.
+
+## Build Static HTML (`out/`)
+Konfigurasi `next.config.ts` sudah menggunakan `output: "export"` sehingga `npm run build` menghasilkan file HTML statis siap akses di folder `out/`:
+- `out/index.html` (Dashboard)
+- `out/grants/index.html` (Direktori Hibah)
+- `out/templates/index.html` (Template Hub)
+- `out/projects/index.html` (Daftar Proyek)
+- `out/projects/proj-iklim-padi/index.html` & `out/projects/proj-arsip-batik/index.html` (Workspace Proyek)
+
+Untuk menyajikan hasil build statis secara lokal:
+```bash
+npm run build
+python3 -m http.server 3000 --directory out
+```
+Workflow otomatis build & deploy ke GitHub Pages juga tersedia di `.github/workflows/deploy-pages.yml`.
